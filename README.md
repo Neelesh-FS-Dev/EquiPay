@@ -1,97 +1,91 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# EquiPay
 
-# Getting Started
+A premium fintech mobile app for group expense management, balance calculation, and optimized settlements — built with React Native CLI. Fully offline, no backend required.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Group Management** — Create groups, add members by name
+- **Expense Tracking** — Add expenses with equal, unequal, or percentage splits
+- **Smart Settlements** — Min Cash Flow algorithm minimizes transaction count
+- **Debt Graph** — SVG visualization of who owes whom
+- **Individual Summary** — Aggregate balances across all groups
+- **CRED-inspired UI** — AMOLED dark theme, card-based layout, smooth Reanimated animations
+- **Offline-first** — SQLite as the single source of truth
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Layer      | Technology                      |
+| ---------- | ------------------------------- |
+| Framework  | React Native CLI + TypeScript   |
+| State      | Zustand                         |
+| Database   | react-native-sqlite-storage     |
+| Navigation | React Navigation (native stack) |
+| Animations | React Native Reanimated         |
+| Charts     | react-native-svg                |
 
-```sh
-# Using npm
-npm start
+## Setup
 
-# OR using Yarn
-yarn start
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Install iOS pods
+cd ios && pod install && cd ..
+
+# 3. Run on iOS
+npx react-native run-ios
+
+# 4. Run on Android
+npx react-native run-android
 ```
 
-## Step 2: Build and run your app
+## Folder Structure
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```
+src/
+  components/     # Reusable UI components
+  screens/        # Screen-level components
+  navigation/     # React Navigation setup
+  store/          # Zustand stores
+  database/       # SQLite schema, helpers, seed data
+  utils/          # Settlement algorithm, ID generation
+  hooks/          # Custom React hooks
+  types/          # TypeScript type definitions
+  theme/          # Colors, spacing, typography tokens
 ```
 
-### iOS
+## Screens
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+| Screen       | Description                             |
+| ------------ | --------------------------------------- |
+| Home         | Group list + individual balance summary |
+| Create Group | Form to create group with members       |
+| Group Detail | Expenses, members, action buttons       |
+| Add Expense  | Amount, payer, participants, split type |
+| Settlement   | Min Cash Flow optimized settlements     |
+| Graph        | SVG debt visualization                  |
+| Profile      | User switching + app info               |
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Settlement Algorithm
 
-```sh
-bundle install
-```
+Uses a greedy Min Cash Flow approach:
 
-Then, and every time you update your native dependencies, run:
+1. Calculate net balance per user (paid - owed)
+2. Separate into creditors (+) and debtors (-)
+3. Sort both by amount descending
+4. Match highest debtor with highest creditor
+5. Settle the minimum of the two, advance pointer
 
-```sh
-bundle exec pod install
-```
+This minimizes the total number of transactions needed.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Sample Data
 
-```sh
-# Using npm
-npm run ios
+The app seeds with:
 
-# OR using Yarn
-yarn ios
-```
+- 4 users (Alice, Bob, Charlie, Diana)
+- 2 groups (Goa Trip, Flat 402)
+- 7 expenses with mixed split types
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Troubleshooting
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+If you're having issues, see the [React Native Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.

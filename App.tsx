@@ -1,44 +1,76 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  StatusBar,
+  View,
+  Text,
+  StyleSheet,
+  ActivityIndicator,
+} from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
+import { AppNavigator } from './src/navigation/AppNavigator';
+import { useDatabase } from './src/hooks/useDatabase';
+import { colors, typography, spacing } from './src/theme';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const AppContent = () => {
+  const { ready, error } = useDatabase();
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+  if (error) {
+    return (
+      <View style={styles.center}>
+        <MaterialDesignIcons
+          name="alert-circle-outline"
+          size={56}
+          color={colors.error}
+          style={styles.errorIcon}
+        />
+        <Text style={styles.errorTitle}>Database Error</Text>
+        <Text style={styles.errorText}>{error}</Text>
+      </View>
+    );
+  }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  if (!ready) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Setting up EquiPay...</Text>
+      </View>
+    );
+  }
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+  return <AppNavigator />;
+};
+
+const App = () => (
+  <SafeAreaProvider>
+    <StatusBar barStyle="light-content" backgroundColor={colors.background} />
+    <AppContent />
+  </SafeAreaProvider>
+);
 
 const styles = StyleSheet.create({
-  container: {
+  center: {
     flex: 1,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.xxxl,
+  },
+  loadingText: {
+    ...typography.body,
+    marginTop: spacing.lg,
+  },
+  errorIcon: {
+    marginBottom: spacing.lg,
+  },
+  errorTitle: {
+    ...typography.h2,
+    marginBottom: spacing.sm,
+  },
+  errorText: {
+    ...typography.body,
+    textAlign: 'center',
   },
 });
 
